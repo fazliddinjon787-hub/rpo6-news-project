@@ -5,7 +5,7 @@
             <div class="news-block">
                 <h4>All news</h4>
                  {% for post in posts %}
-                <div class="news-block__card">
+                <div class="news-block__card animated-card">
                     <img src="{{ post.image_url }}" class="news-block__img" alt="{{ post.title }}">
                     <div class="news-block__content">
                         <h3>{{ post.title|truncatewords:18 }}</h3>
@@ -21,7 +21,7 @@
                 <h3>Advertising</h3>
                 <div class="adv-block-data">
                     {% for adv in advs %}
-                    <div class="adv-block__content">
+                    <div class="adv-block__content ad-img">
                         <img src="{{ adv.image_url }}" alt="{{ adv.title }}">
                     </div>
                     {% endfor %}

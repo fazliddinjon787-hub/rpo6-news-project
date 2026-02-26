@@ -5,7 +5,7 @@
 {% block content %}
         <section class="hot-news">
             <div class="container-fluid">
-                <h1>Hot news today</h1>
+                <h1 class="slide-right">Hot news today</h1>
                 <div class="hot-news-grid">
                     {% for hot_post in hot_posts %}
                     <a href="{% url 'read_news_page' hot_post.pk %}" class="hot-news__item" 
@@ -22,7 +22,7 @@
                 <h3>Advertising</h3>
                 <div class="adv-block-data">
                     {% for adv in advs %}
-                    <div class="adv-block__content">
+                    <div class="adv-block__content ad-img">
                         <img src="{{ adv.image_url }}" alt="{{ adv.title }}">
                     </div>
                     {% endfor %}
@@ -31,14 +31,14 @@
             <div class="news-block">
                 <h4>All news</h4>
                 {% for post in posts %}
-                <div class="news-block__card">
+                <div class="news-block__card animated-card">
                     <img src="{{ post.image_url }}" class="news-block__img" alt="{{ post.title }}">
                     <div class="news-block__content">
                         <h3>{{ post.title|truncatewords:18 }}</h3>
                         <span>{{ post.created_at|date:"d.m.Y" }}</span>
                         <a href="#">#{{ post.category.name }}</a>
                         <p>{{ post.content|truncatewords:30 }}</p>
-                        <a href="{% url 'read_news_page' post.pk %}" class="uppercase">Read</a>
+                        <a  href="{% url 'read_news_page' post.pk %}" class="uppercase">Read</a>
                     </div>
            </div>
            {% endfor %}

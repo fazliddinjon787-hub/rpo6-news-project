@@ -9,7 +9,7 @@
 </head>
 <body>
     <header class="header">
-        <div class="primary-header">
+        <div class="primary-header fade-in-box">
             <div class="container">
                 <nav>
                     <a href="{% url 'home_page' %}">Home</a>
@@ -21,16 +21,16 @@
                     <a href="#">
                         <img src="{% static 'img/threads.svg' %}" alt="">
                     </a>
-                    <a href="#">
+                    <a href="https://t.me/mustafa0602">
                         <img src="{% static 'img/telegram.svg' %}" alt="">
                     </a>
-                    <a href="#">
+                    <a href="https://www.instagram.com/just.makvin/">
                         <img src="{% static 'img/instagram.svg' %}" alt="">
                     </a>
                 </nav>
             </div>
         </div>
-        <div class="container">
+        <div class="container fade-in-box">
             <div class="secondary-header">
                 <div class="container-fluid">
                     <a href="{% url 'admin:index' %}">
@@ -51,22 +51,22 @@
             <div class="third-header">
                 <div class="container-fluid">
                     <nav>
-                        <a href="{% url 'all_news_page' %}">All news</a>
+                        <a class="animated-card category" href="{% url 'all_news_page' %}">All news</a>
                         <!-- Backend -->
                             {% for category in categories %}
-                                <a href="{% url 'news_by_category' category.pk %}">{{ category.name }}</a>
+                                <a class="animated-card category" href="{% url 'news_by_category' category.pk %}">{{ category.name }}</a>
                             {% endfor %}
                     </nav>
-                    <a href="{% url 'search_page' %}">
+                    <a class="animated-card" href="{% url 'search_page' %}">
                         <img src="{% static 'img/search.svg' %}" alt="">
-                        <span>Search</span>
+                        <span class="category">Search</span>
                     </a>
                 </div>
             </div>
         </div>
     </header>
 
-    <main class="container">
+    <main class="container fade-item">
             {% block content %}
             {% endblock %}
     </main>
