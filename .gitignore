@@ -1,0 +1,12 @@
+# Ignore new local artifacts; files already tracked remain tracked.
+__pycache__/
+*.py[cod]
+
+# Local virtual environments
+.venv/
+venv/
+
+# Local environment files
+.env
+.env.*
+!.env.example
